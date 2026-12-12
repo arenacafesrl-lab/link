@@ -4,417 +4,131 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arena Café</title>
-<meta name="description" content="Arena Café — Riglos 144 y Emilio Mitre 377, Caballito. Menú, Instagram, WhatsApp y ubicaciones.">
+<meta name="description" content="Arena Café — Riglos 144 y Emilio Mitre 377, Caballito. Menú, pedidos para llevar, WhatsApp y ubicaciones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#2b1b12;
-    --paper:#f4ecdb;
-    --card:#fffcf4;
-    --blue:#5d84ac;
-    --blue-deep:#3f5f80;
-    --gold:#b9832b;
-    --line:#d9c9a6;
-    --shadow: 0 1px 0 rgba(43,27,18,0.06);
-  }
+:root{--paper:#f5eee3;--paper2:#fbf7f0;--ink:#2a1d14;--gold:#a8834a;--coffee:#8a5a32;--mute:#7c6a58;--rule:#dccfbb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.3}
+a{color:inherit}
 
-  *{ box-sizing:border-box; }
+header{text-align:center;padding:40px 18px 34px}
+.marco{display:inline-block;border:1.5px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;padding:18px 34px;background:#fff}
+.marco img{width:150px;height:150px;display:block;object-fit:contain}
+.tg{font-style:italic;font-size:17px;letter-spacing:.12em;color:var(--gold);margin-top:14px}
+.sub{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{font-style:italic;font-size:15px;text-decoration:none;padding:11px 26px;border:1px solid var(--ink);border-radius:2px;transition:all .2s}
+.btn.f{background:var(--ink);color:var(--paper2)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 
-  html,body{
-    margin:0; padding:0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family:'Work Sans', sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
+main{max-width:1060px;margin:0 auto;padding:0 22px 30px}
+section{padding-top:40px}
+.lbl{display:block;text-align:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h2{font-family:Jost,sans-serif;font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:18px}
+h2 em{font-family:'Playfair Display',serif;font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;font-size:21px;color:var(--gold)}
 
-  body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    padding: 48px 18px 80px;
-    background-image:
-      radial-gradient(circle at 1px 1px, rgba(43,27,18,0.06) 1px, transparent 0);
-    background-size: 14px 14px;
-  }
+/* PROMOS horizontal */
+.promos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.caja{border:1.5px solid var(--ink);outline:1px solid var(--gold);outline-offset:-6px;padding:20px 22px;background:var(--paper2);text-align:center}
+.caja .tag{font-family:Jost,sans-serif;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.caja .cn{font-size:24px;font-style:italic;font-weight:700;margin:8px 0 4px}
+.caja .ds{font-family:Jost,sans-serif;font-size:13.5px;font-style:italic;color:var(--mute)}
 
-  .ticket{
-    width:100%;
-    max-width: 400px;
-    background: var(--card);
-    position:relative;
-    box-shadow: 0 24px 48px -20px rgba(43,27,18,0.35), 0 2px 0 rgba(43,27,18,0.04);
-  }
+/* TILES */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{display:flex;align-items:center;gap:12px;padding:16px;text-decoration:none;background:var(--paper2);border:1px solid var(--rule);transition:all .2s}
+.tile:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(42,29,20,.45)}
+.ic{width:40px;height:40px;flex:none;border-radius:50%;background:var(--paper);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px}
+.t{display:flex;flex-direction:column;flex:1;min-width:0}
+.t b{font-size:17px;font-weight:700;font-style:italic}
+.t span{font-family:Jost,sans-serif;font-size:12.5px;color:var(--mute);margin-top:2px}
+.ar{color:var(--gold);font-family:Jost,sans-serif}
+.tile.main{background:var(--ink);border-color:var(--ink)}
+.tile.main .ic{background:var(--gold);border-color:var(--gold)}
+.tile.main .t b{color:var(--paper2)}
+.tile.main .t span{color:rgba(251,247,240,.65)}
 
-  /* torn perforated edges */
-  .ticket::before, .ticket::after{
-    content:"";
-    position:absolute;
-    left:0; right:0;
-    height:14px;
-    background:
-      radial-gradient(circle at 10px 0, transparent 7px, var(--card) 7.5px) top left / 20px 14px repeat-x;
-  }
-  .ticket::before{ top:-1px; transform: scaleY(-1); background-image: radial-gradient(circle at 10px 14px, transparent 7px, var(--card) 7.5px); background-position: top left; background-size: 20px 14px; background-repeat: repeat-x; top:0; }
-  .ticket::after{ bottom:0; background-image: radial-gradient(circle at 10px 0, transparent 7px, var(--card) 7.5px); background-position: bottom left; background-size: 20px 14px; background-repeat: repeat-x; }
+/* LOCALES lado a lado */
+.locales{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.local{background:var(--paper2);border:1.5px solid var(--ink);outline:1px solid var(--gold);outline-offset:-6px;padding:24px 26px}
+.local .tag{font-family:Jost,sans-serif;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.local h3{font-size:26px;font-style:italic;font-weight:700;margin:4px 0 2px}
+.local .hr{font-family:Jost,sans-serif;font-size:13px;color:var(--mute);margin-bottom:12px}
+.local a{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:16px}
+.local a:last-child{border-bottom:none}
+.local a span{font-family:Jost,sans-serif;font-size:12.5px;color:var(--mute)}
+.local a:hover{color:var(--coffee)}
 
-  .ticket-inner{
-    padding: 40px 30px 34px;
-  }
+footer{text-align:center;font-style:italic;font-size:14px;color:var(--mute);padding:26px 16px 36px;border-top:1px solid var(--rule);margin-top:40px}
+footer a{color:var(--gold);text-decoration:none}
 
-  header{
-    text-align:center;
-    padding-bottom: 22px;
-  }
-
-  .badge{
-    width: 128px; height: 128px;
-    margin: 0 auto 16px;
-    display:flex; align-items:center; justify-content:center;
-    position:relative;
-  }
-  .badge img{
-    width:100%; height:100%;
-    object-fit: contain;
-    display:block;
-  }
-
-  h1{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size: 30px;
-    margin: 0 0 6px;
-    letter-spacing: -0.01em;
-  }
-
-  .tagline{
-    font-family:'Space Mono', monospace;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--blue-deep);
-  }
-
-  .rule{
-    border:none;
-    border-top: 1.5px dashed var(--line);
-    margin: 0;
-  }
-
-  .promos{
-    margin: 18px 0 4px;
-    border: 1.5px solid var(--gold);
-    border-radius: 2px;
-    padding: 14px 16px;
-    background: repeating-linear-gradient(135deg, rgba(185,131,43,0.05) 0 10px, transparent 10px 20px);
-  }
-  .promos-title{
-    font-family:'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-    text-align: center;
-  }
-  .promo-item{
-    display:flex;
-    align-items:baseline;
-    gap: 8px;
-    padding: 5px 0;
-  }
-  .promo-item .promo-tag{
-    font-size: 15px;
-    flex: 0 0 auto;
-  }
-  .promo-item .promo-text{
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--ink);
-  }
-  .promo-item.pending{
-    opacity: 0.55;
-  }
-  .promo-item.pending .promo-text{
-    font-weight: 500;
-    font-style: italic;
-  }
-
-  .eyebrow{
-    font-family:'Space Mono', monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #9c8a68;
-    padding: 20px 0 10px;
-  }
-
-  .location-header{
-    display:flex;
-    align-items:center;
-    gap: 8px;
-    padding: 24px 0 12px;
-  }
-  .location-header .pin{
-    font-size: 15px;
-    line-height:1;
-  }
-  .location-header .loc-text{
-    display:flex;
-    flex-direction:column;
-    line-height:1.25;
-  }
-  .location-header .loc-name{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size: 17px;
-    color: var(--ink);
-    letter-spacing:0.01em;
-  }
-  .location-header .loc-sub{
-    font-family:'Space Mono', monospace;
-    font-size: 9.5px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    color: var(--blue-deep);
-  }
-
-  nav{
-    display:flex;
-    flex-direction:column;
-  }
-
-  .link-row{
-    display:flex;
-    align-items:center;
-    gap: 14px;
-    padding: 15px 2px;
-    text-decoration:none;
-    color: var(--ink);
-    border-bottom: 1.5px dashed var(--line);
-    transition: transform 0.15s ease, color 0.15s ease;
-  }
-  nav > *:last-child{ border-bottom:none; }
-
-  .link-row:active{ transform: translateX(2px); }
-
-  .link-icon{
-    width: 34px; height:34px;
-    flex: 0 0 auto;
-    border-radius:50%;
-    background: var(--paper);
-    display:flex; align-items:center; justify-content:center;
-    font-size:15px;
-    border: 1.5px solid var(--line);
-  }
-
-  .link-text{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-  }
-  .link-title{
-    font-weight:600;
-    font-size:15.5px;
-  }
-  .link-sub{
-    font-family:'Space Mono', monospace;
-    font-size:10.5px;
-    color:#9c8a68;
-    letter-spacing:0.03em;
-    margin-top:1px;
-  }
-
-  .link-arrow{
-    font-family:'Space Mono', monospace;
-    color: var(--gold);
-    font-size:16px;
-  }
-
-  .stamp{
-    margin-top: 26px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-  }
-  .stamp .dot{
-    width:5px;height:5px;border-radius:50%;background:var(--line);
-  }
-  .stamp p{
-    font-family:'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform:uppercase;
-    color:#9c8a68;
-    margin:0;
-    text-align:center;
-  }
-
-  footer{
-    text-align:center;
-    margin-top:26px;
-  }
-  footer p{
-    font-family:'Space Mono', monospace;
-    font-size:9.5px;
-    letter-spacing:0.08em;
-    color:#b6a780;
-    margin:2px 0;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .link-row{ transition:none; }
-  }
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){
+  .tiles{grid-template-columns:1fr;gap:10px}
+  .locales{grid-template-columns:1fr}
+  .marco img{width:130px;height:130px}
+}
 </style>
 </head>
 <body>
-
-  <div class="ticket">
-    <div class="ticket-inner">
-
-      <header>
-        <div class="badge">
-          <img src="logo.png" alt="Arena Café">
-        </div>
-        <h1>Arena Café</h1>
-        <div class="tagline">Café · Pastelería · Cocina</div>
-      </header>
-
-      <div class="promos">
-        <div class="promos-title">Promos</div>
-        <div class="promo-item">
-          <span class="promo-tag">💵</span>
-          <span class="promo-text">10% OFF pagando en efectivo</span>
-        </div>
-        <div class="promo-item">
-          <span class="promo-tag">🍽️</span>
-          <span class="promo-text">Menú ejecutivo $17.000</span>
-        </div>
-      </div>
-
-      <hr class="rule">
-
-      <div class="eyebrow">Pedí &amp; visitá</div>
-      <nav>
-        <a class="link-row" href="https://arenacafesrl-lab.github.io/Menu/menu_arena_web.html" target="_blank" rel="noopener">
-          <span class="link-icon">☕</span>
-          <span class="link-text">
-            <span class="link-title">Menú</span>
-            <span class="link-sub">Café, cocina y pastelería</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-
-        <a class="link-row" href="pedir.html">
-          <span class="link-icon">🛍</span>
-          <span class="link-text">
-            <span class="link-title">Pedir para llevar</span>
-            <span class="link-sub">Armá tu pedido y retiralo en el local</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-
-        <a class="link-row" href="https://instagram.com/arena.buenosaires" target="_blank" rel="noopener">
-          <span class="link-icon">✷</span>
-          <span class="link-text">
-            <span class="link-title">Instagram</span>
-            <span class="link-sub">@arena.buenosaires</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-
-        <a class="link-row" href="mailto:info@arenacafe.ar">
-          <span class="link-icon">✉</span>
-          <span class="link-text">
-            <span class="link-title">Escribinos</span>
-            <span class="link-sub">info@arenacafe.ar</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-      </nav>
-
-      <div class="location-header">
-        <span class="pin">📍</span>
-        <span class="loc-text">
-          <span class="loc-name">Riglos 144</span>
-          <span class="loc-sub">Caballito · Lun a Dom 9:00–20:30</span>
-        </span>
-      </div>
-      <nav>
-        <a class="link-row" href="https://wa.me/5491126993442?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
-          <span class="link-icon">↳</span>
-          <span class="link-text">
-            <span class="link-title">Pedidos por WhatsApp</span>
-            <span class="link-sub">11 2699-3442</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-        <a class="link-row" href="https://www.google.com/maps/search/?api=1&query=Riglos+144+Caballito+Buenos+Aires" target="_blank" rel="noopener">
-          <span class="link-icon">⚲</span>
-          <span class="link-text">
-            <span class="link-title">Cómo llegar</span>
-            <span class="link-sub">Ver en Google Maps</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-        <a class="link-row" href="https://search.google.com/local/writereview?placeid=ChIJ07PtaVDLvJURPrzUhbXpzfw" target="_blank" rel="noopener">
-          <span class="link-icon">★</span>
-          <span class="link-text">
-            <span class="link-title">Dejanos tu reseña</span>
-            <span class="link-sub">Calificanos en Google</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-      </nav>
-
-      <div class="location-header">
-        <span class="pin">📍</span>
-        <span class="loc-text">
-          <span class="loc-name">Emilio Mitre 377</span>
-          <span class="loc-sub">Caballito · Lun a Dom 8:30–20:30</span>
-        </span>
-      </div>
-      <nav>
-        <a class="link-row" href="https://wa.me/5491132912983?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
-          <span class="link-icon">↳</span>
-          <span class="link-text">
-            <span class="link-title">Pedidos por WhatsApp</span>
-            <span class="link-sub">+54 9 11 3291-2983</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-        <a class="link-row" href="https://www.google.com/maps/search/?api=1&query=Emilio+Mitre+377+Caballito+Buenos+Aires" target="_blank" rel="noopener">
-          <span class="link-icon">⚲</span>
-          <span class="link-text">
-            <span class="link-title">Cómo llegar</span>
-            <span class="link-sub">Ver en Google Maps</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-        <a class="link-row" href="https://search.google.com/local/writereview?placeid=ChIJQ2EuQfgzo5URj8ea3fAh6Zo" target="_blank" rel="noopener">
-          <span class="link-icon">★</span>
-          <span class="link-text">
-            <span class="link-title">Dejanos tu reseña</span>
-            <span class="link-sub">Calificanos en Google</span>
-          </span>
-          <span class="link-arrow">→</span>
-        </a>
-      </nav>
-
-      <div class="stamp">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      </div>
-      <footer>
-        <p>Rico, fresco y casual</p>
-        <p>Buenos Aires, Argentina</p>
-      </footer>
-
-    </div>
+<header>
+  <div class="marco"><img src="logo.png" alt="Arena Café"></div>
+  <div class="tg">Hornos encendidos</div>
+  <div class="sub">Café · Pastelería · Cocina · Caballito</div>
+  <div class="cta">
+    <a class="btn f" href="https://arenacafesrl-lab.github.io/Menu/menu_arena_web.html">Ver Menú</a>
+    <a class="btn" href="pedir.html">Pedir para llevar</a>
+    <a class="btn" href="#locales">Locales</a>
   </div>
+</header>
 
+<main>
+  <!-- PROMOS — editar solo este bloque -->
+  <section>
+    <span class="lbl">promos</span>
+    <div class="promos">
+      <div class="caja"><div class="tag">Pagando en efectivo</div><div class="cn">10% OFF</div><div class="ds">en todos los locales</div></div>
+      <div class="caja"><div class="tag">Al mediodía</div><div class="cn">Menú ejecutivo $17.000</div><div class="ds">consultá las opciones del día</div></div>
+    </div>
+  </section>
+  <!-- fin promos -->
+
+  <section>
+    <h2>Pedí <em>&amp; visitá</em></h2>
+    <div class="tiles">
+      <a class="tile main" href="https://arenacafesrl-lab.github.io/Menu/menu_arena_web.html"><span class="ic">☕</span><span class="t"><b>Menú</b><span>Café, cocina y pastelería</span></span><span class="ar">→</span></a>
+      <a class="tile main" href="pedir.html"><span class="ic">🛍</span><span class="t"><b>Pedir para llevar</b><span>Armá tu pedido y retiralo</span></span><span class="ar">→</span></a>
+      <a class="tile" href="https://instagram.com/arena.buenosaires" target="_blank" rel="noopener"><span class="ic">✷</span><span class="t"><b>Instagram</b><span>@arena.buenosaires</span></span><span class="ar">→</span></a>
+      <a class="tile" href="mailto:info@arenacafe.ar"><span class="ic">✉</span><span class="t"><b>Escribinos</b><span>info@arenacafe.ar</span></span><span class="ar">→</span></a>
+    </div>
+  </section>
+
+  <section id="locales">
+    <h2>Nuestros <em>locales</em></h2>
+    <div class="locales">
+      <div class="local">
+        <div class="tag">Caballito</div>
+        <h3>Riglos 144</h3>
+        <div class="hr">Lunes a domingo · 9:00 a 20:30</div>
+        <a href="https://wa.me/5491126993442?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedidos por WhatsApp <span>11 2699-3442 →</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Riglos+144+Caballito+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar <span>Google Maps →</span></a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJ07PtaVDLvJURPrzUhbXpzfw" target="_blank" rel="noopener">Dejanos tu reseña <span>Google ★ →</span></a>
+      </div>
+      <div class="local">
+        <div class="tag">Caballito</div>
+        <h3>Emilio Mitre 377</h3>
+        <div class="hr">Lunes a domingo · 8:30 a 20:30</div>
+        <a href="https://wa.me/5491132912983?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedidos por WhatsApp <span>11 3291-2983 →</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Emilio+Mitre+377+Caballito+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar <span>Google Maps →</span></a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJQ2EuQfgzo5URj8ea3fAh6Zo" target="_blank" rel="noopener">Dejanos tu reseña <span>Google ★ →</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Rico, fresco y casual — Buenos Aires<br><a href="https://instagram.com/arena.buenosaires" target="_blank" rel="noopener">@arena.buenosaires</a></footer>
 </body>
 </html>
