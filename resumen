@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena · Resumen</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  html,body{margin:0;height:100%;background:#f4f1ec;font:16px -apple-system,system-ui,sans-serif}
+  iframe{border:0;width:100%;height:100%;display:block}
+  #pin{display:none;padding:40px 20px;text-align:center}
+  input{font-size:22px;padding:10px;width:150px;border:1px solid #ccc;border-radius:8px}
+  button{font-size:20px;padding:10px 16px;border:0;border-radius:8px;background:#2b2b2b;color:#fff;margin-left:6px}
+  #cambiar{position:fixed;right:6px;bottom:6px;font-size:11px;color:#999;text-decoration:none}
+</style></head>
+<body>
+<!-- ARENA · RESUMEN RÁPIDO. Pegá abajo la URL /exec de la aplicación web RESUMEN (paso 3 del LEEME). -->
+<div id="pin"><h2>🔒 Resumen Arena</h2><input id="k" type="password" inputmode="numeric" placeholder="PIN"><button onclick="guardar()">Entrar</button></div>
+<a id="cambiar" href="#" onclick="localStorage.removeItem('arena_rs_pin');location.reload();return false">cambiar PIN</a>
+<script>
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyyOK966NZRgMySa39rzL_m9C2H5cO3WK0IbpNtH5p2GXeKFSYRw2QzMXVXll_EFyExmQ/exec';
+  var pin = localStorage.getItem('arena_rs_pin');
+  function guardar(){ var v=document.getElementById('k').value.trim(); if(v){ localStorage.setItem('arena_rs_pin', v); location.reload(); } }
+  if (!pin) { document.getElementById('pin').style.display='block'; document.getElementById('k').focus(); }
+  else {
+    var f=document.createElement('iframe');
+    f.src = EXEC + '?k=' + encodeURIComponent(pin) + (location.search.indexOf('r=1')>=0 ? '&r=1' : '');
+    document.body.appendChild(f);
+  }
+</script>
+</body></html>
